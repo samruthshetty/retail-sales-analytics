@@ -1,4 +1,6 @@
-# Retail Sales Analytics
+# Retail Sales Analytics Dashboard
+
+![Dashboard overview](dashboard/dashboard_overview.png)
 
 Exploratory analysis of 3 years (2023–2025) of retail order data across Indian regions, built to identify revenue drivers, category profitability, and discount-related margin risk.
 
@@ -17,13 +19,22 @@ A retail business wants to understand: which regions and product categories driv
 ## Tools Used
 - **Python** (pandas, matplotlib, seaborn) — data cleaning and exploratory analysis
 - **SQL** (SQLite) — aggregations, window functions, ranking queries
-- **Power BI / Tableau** — interactive dashboard (see `/dashboard`)
+- **Power BI** — interactive dashboard (`dashboard/retail_dashboard.pbix`)
 
 ## Key Insights
 - **Regional gap:** South leads with ₹2.89 Cr in sales and ₹41 lakh profit; East trails at roughly half of South's revenue — a clear expansion target.
 - **Margin vs revenue tradeoff:** Furniture drives the most raw profit (₹65.5 lakh) but Clothing has the best margin (22.3%) vs Electronics' weakest margin (8.9%) despite high revenue.
 - **Discounting hurts margin:** discount % is negatively correlated with profit (r ≈ -0.22) — a measurable signal to cap discount depth on low-margin categories.
 - **Underleveraged segment:** Small Business customers have the highest average order value (₹15,820) despite the smallest order count — an underexploited segment for targeted outreach.
+
+## Dashboard
+Interactive Power BI file: `dashboard/retail_dashboard.pbix`
+
+| Sales by region | Monthly trend |
+|---|---|
+| ![Sales by region](dashboard/sales_by_region.png) | ![Monthly trend](dashboard/monthly_trend.png) |
+| **Margin by category** | **Discount vs profit** |
+| ![Margin by category](dashboard/margin_by_category.png) | ![Discount vs profit](dashboard/discount_vs_profit.png) |
 
 ## Repo Structure
 ```
@@ -37,30 +48,21 @@ retail-sales-analytics/
 │   ├── load_data.py            # loads CSV into SQLite
 │   └── queries.sql             # 10 business queries (aggregations, window functions, ranking)
 ├── dashboard/
+│   ├── retail_dashboard.pbix   # interactive Power BI dashboard
 │   └── *.png                   # exported chart/dashboard screenshots
 └── README.md
 ```
 
 ## How to Reproduce
 ```bash
-# 1. Clone the repo
-git clone https://github.com/<your-username>/retail-sales-analytics.git
+git clone https://github.com/samruthshetty/retail-sales-analytics.git
 cd retail-sales-analytics
-
-# 2. Install dependencies
 pip install pandas numpy matplotlib seaborn jupyter
-
-# 3. Run the notebook
 jupyter notebook notebooks/eda.ipynb
-
-# 4. (Optional) Load into SQLite and run queries
 cd sql
 python load_data.py
 sqlite3 retail_sales.db < queries.sql
 ```
 
-## Dashboard
-See `/dashboard` for exported chart images. Full interactive Power BI file: `dashboard/retail_dashboard.pbix` *(add after building — see project guide)*.
-
 ## Author
-Samruth — [LinkedIn] · [Portfolio]
+Samruth Shetty — Power BI | Python | SQL | SAP MM
