@@ -1,6 +1,6 @@
 # Retail Sales Analytics Dashboard
 
-![Dashboard overview](dashboard/dashboard_overview.png)
+![Dashboard overview](dashboard/dashboard_premium.png)
 
 Exploratory analysis of 3 years (2023–2025) of retail order data across Indian regions, built to identify revenue drivers, category profitability, and discount-related margin risk.
 
